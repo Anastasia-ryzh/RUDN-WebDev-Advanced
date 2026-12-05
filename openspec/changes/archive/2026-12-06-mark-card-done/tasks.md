@@ -37,4 +37,4 @@
 ## 7. Отчёт и архивация
 
 - [x] 7.1 Написать `report.md`: описать что сделал агент, что человек правил руками, ссылки на коммиты
-- [ ] 7.2 Архивировать изменение: переместить `openspec/changes/mark-card-done/` в `openspec/changes/archive/<дата>-mark-card-done/`
+- [x] 7.2 Архивировать изменение: переместить `openspec/changes/mark-card-done/` в `openspec/changes/archive/<дата>-mark-card-done/`
