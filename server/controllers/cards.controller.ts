@@ -8,12 +8,6 @@ export async function listCards(req: Request, res: Response) {
 
 export async function addCard(req: Request, res: Response) {
   const { title } = req.body;
-
-  if (!title || typeof title !== "string" || !title.trim()) {
-    res.status(400).json({ error: "title обязателен и не может быть пустым" });
-    return;
-  }
-
   const card = await createCard(title);
   res.status(201).json(card);
 }
