@@ -1,15 +1,9 @@
 import express from "express";
+import type { Card } from "./types/card.ts";
 
 const app = express();
 
 app.use(express.json());
-
-type Card = {
-  id: string;
-  title: string;
-  isDone: boolean;
-  isUrgent?: boolean;
-};
 
 const cards: Card[] = [
   { id: "1", title: "Спроектировать структуру доски", isDone: true, isUrgent: false },
