@@ -12,8 +12,8 @@
 
 ## 3. Контроллер и роут
 
-- [ ] 3.1 Добавить контроллер `updateCardDoneController` в `server/controllers/cards.controller.ts`: через `await` вызывает функцию сервиса `updateCardDone(id, isDone)`. Если она вернула `undefined`, контроллер отвечает 404, при успехе — 200 с карточкой.
-- [ ] 3.2 Зарегистрировать роут в `server/routes/cards.routes.ts`: `cardsRouter.patch("/:id", validateCardDone, updateCardDoneController)`. Middleware `validateCardDone` проверяет `isDone` и вызывает `next()` при успехе.
+- [x] 3.1 Добавить контроллер `updateCardDoneController` в `server/controllers/cards.controller.ts`: через `await` вызывает функцию сервиса `updateCardDone(id, isDone)`. Если она вернула `undefined`, контроллер отвечает 404, при успехе — 200 с карточкой.
+- [x] 3.2 Зарегистрировать роут в `server/routes/cards.routes.ts`: `cardsRouter.patch("/:id", validateCardDone, updateCardDoneController)`. Middleware `validateCardDone` проверяет `isDone` и вызывает `next()` при успехе.
 
 ## 4. Клиент
 
