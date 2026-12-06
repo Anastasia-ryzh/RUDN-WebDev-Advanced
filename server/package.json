@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch index.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:reset": "psql -d kanban -v ON_ERROR_STOP=1 --single-transaction -f db/schema.sql -f db/seed.sql"
   },
   "dependencies": {
     "express": "^5.3.0"
