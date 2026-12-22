@@ -13,13 +13,6 @@ export async function createCard(title: string): Promise<Card> {
   return cardsRepository.insert(title.trim(), CURRENT_USER_ID);
 }
 
-export async function deleteCard(id: string): Promise<boolean> {
-  // Пока контроллер передаёт строку, проверяем формат и диапазон INTEGER здесь.
-  const cardId = Number(id);
-
-  if (!/^[1-9]\d*$/.test(id) || cardId > 2_147_483_647) {
-    return false;
-  }
-
-  return cardsRepository.deleteById(cardId);
+export async function deleteCard(id: number): Promise<boolean> {
+  return cardsRepository.deleteById(id);
 }
