@@ -12,7 +12,14 @@ function parseCardId(value: string): number | null {
 }
 
 export async function listCards(req: Request, res: Response) {
-  const cards = await getCards();
+  const { hideDone } = req.query;
+
+  if (hideDone !== undefined && hideDone !== "true" && hideDone !== "false") {
+    res.status(400).json({ error: "hideDone должен быть true или false" });
+    return;
+  }
+
+  const cards = await getCards(hideDone === "true");
   res.json(cards);
 }
 
