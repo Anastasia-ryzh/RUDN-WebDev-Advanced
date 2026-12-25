@@ -4,6 +4,50 @@
   border-radius: 8px;
   padding: 12px 14px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.isDone {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  opacity: 0.5;
+}
+
+.title {
+  word-break: break-word;
+}
+
+.isDone .title {
+  text-decoration: line-through;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.doneRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.doneRow input[type="checkbox"] {
+  margin: 0;
+  cursor: pointer;
 }
 
 .deleteBtn {
@@ -14,15 +58,4 @@
   color: var(--text-secondary);
   padding: 0 4px;
   line-height: 1;
-}
-
-.isDone {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 14px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-
-  opacity: 0.5;
-  text-decoration: line-through;
 }

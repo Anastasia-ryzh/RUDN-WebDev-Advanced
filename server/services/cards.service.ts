@@ -16,3 +16,7 @@ export async function createCard(title: string): Promise<Card> {
 export async function deleteCard(id: number): Promise<boolean> {
   return cardsRepository.deleteById(id);
 }
+
+export async function updateCardDone(id: number, isDone: boolean): Promise<Card | null> {
+  return cardsRepository.setDone(id, isDone);
+}
