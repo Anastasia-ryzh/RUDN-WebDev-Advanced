@@ -5,8 +5,8 @@ import type { Card } from "../types/card.ts";
 // Это id пользователя из seed.sql — после npm run db:reset он всегда равен 1.
 const CURRENT_USER_ID = 1;
 
-export async function getCards(): Promise<Card[]> {
-  return cardsRepository.findAll();
+export async function getCards(hideDone: boolean): Promise<Card[]> {
+  return cardsRepository.findAll(hideDone);
 }
 
 export async function createCard(title: string): Promise<Card> {
@@ -15,4 +15,8 @@ export async function createCard(title: string): Promise<Card> {
 
 export async function deleteCard(id: number): Promise<boolean> {
   return cardsRepository.deleteById(id);
+}
+
+export async function updateCardDone(id: number, isDone: boolean): Promise<Card | null> {
+  return cardsRepository.setDone(id, isDone);
 }
